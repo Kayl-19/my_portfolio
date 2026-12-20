@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Kyle Omba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">My Portfolio</a>
+    <button id="menuButton" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="block page-title">
+      <p class="tag">Projects</p>
+      <h1>Things I have <em>built.</em></h1>
+      <p>My IT24A web development activities, using HTML, CSS and JavaScript.</p>
+    </section>
+
+    <section id="projects" class="block">
+      <h2>IT24A Projects</h2>
+      <div class="cards">
+        <article>
+          <p class="tag">01</p>
+          <h3>To-Do List</h3>
+          <p>A simple task manager for adding, finishing and organizing daily tasks.</p>
+          <div class="actions"><a class="button outline" href="todolist.html">View project</a></div>
+        </article>
+        <article>
+          <p class="tag">02</p>
+          <h3>Campus Map</h3>
+          <p>An interactive map of the NBSC campus with clickable locations and a satellite view.</p>
+          <div class="actions"><a class="button outline" href="campus-map.html">View project</a></div>
+        </article>
+        <article>
+          <p class="tag">03</p>
+          <h3>Weather App</h3>
+          <p>A weather app that shows the weather of a place from an online weather service.</p>
+          <div class="actions"><a class="button outline" href="weather-app.html">View project</a></div>
+        </article>
+        <article>
+          <p class="tag">04</p>
+          <h3>OpenWeather Forecast</h3>
+          <p>A forecast app with a city search, to check the coming weather.</p>
+          <div class="actions"><a class="button outline" href="weather-forecast.html">View project</a></div>
+        </article>
+        <article>
+          <p class="tag">05</p>
+          <h3>Weather Map</h3>
+          <p>An interactive map that shows weather information for the places on it.</p>
+          <div class="actions"><a class="button outline" href="weather-map.html">View project</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year">2026</span> Kyle Obsioma Omba</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

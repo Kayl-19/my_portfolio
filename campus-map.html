@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Map | Kyle Omba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">My Portfolio</a>
+    <button id="menuButton" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="journey.html">Journey</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="block page-title">
+      <p class="tag">Project 02</p>
+      <h1>Campus <em>Map.</em></h1>
+      <p>Pick a place in the list to fly to it, or click a pin. Use the layer button on the map to switch to satellite view.</p>
+    </section>
+
+    <section class="block map-section">
+      <div class="map-layout">
+        <div id="location">
+          <h3>Locations</h3>
+          <div id="location-list"></div>
+        </div>
+        <div id="map"></div>
+      </div>
+      <p><a class="button outline" href="projects.html">&larr; Back to projects</a></p>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year">2026</span> Kyle Obsioma Omba</footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const map = L.map('map').setView([8.360, 124.868], 17);
+
+    const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    });
+    const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics'
+    });
+    satellite.addTo(map);
+    L.control.layers({ "Satellite": satellite, "OpenStreetMap": openStreetMap }).addTo(map);
+
+    const list = document.getElementById('location-list');
+
+    fetch('campus-map.json')
+      .then(response => response.json())
+      .then(places => {
+        places.forEach(place => {
+          const marker = L.marker([place.lat, place.lng]).addTo(map);
+          marker.bindPopup('<strong>' + place.title + '</strong><br>' + place.name);
+
+          const item = document.createElement('div');
+          item.className = 'location';
+          item.textContent = place.name;
+          item.onclick = () => {
+            map.flyTo([place.lat, place.lng], 18);
+            marker.openPopup();
+          };
+          list.appendChild(item);
+        });
+      })
+      .catch(() => {
+        list.textContent = 'Could not load the locations.';
+      });
+  </script>
+</body>
+</html>

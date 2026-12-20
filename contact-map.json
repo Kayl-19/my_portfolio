@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Zone 4, Mantibugao",
+    "title": "My home",
+    "note": "Where I live: Zone 4, Barangay Mantibugao, Manolo Fortich.",
+    "lat": 8.462270639669432,
+    "lng": 124.82454091446414
+  },
+  {
+    "name": "Student Welfare and Development Center",
+    "title": "NBSC SWDC",
+    "note": "Northern Bukidnon State College campus.",
+    "lat": 8.360176,
+    "lng": 124.867541
+  },
+  {
+    "name": "NBSC Covered Court",
+    "title": "NBSC Covered Court",
+    "note": "Campus covered court at NBSC.",
+    "lat": 8.359992,
+    "lng": 124.868861
+  },
+  {
+    "name": "Manolo Fortich Municipal Center",
+    "title": "Municipal Center",
+    "note": "The town center of Manolo Fortich.",
+    "lat": 8.3659,
+    "lng": 124.8637
+  },
+  {
+    "name": "Barangay Mantibugao",
+    "title": "Mantibugao",
+    "note": "My barangay in Manolo Fortich, Bukidnon.",
+    "lat": 8.4595,
+    "lng": 124.8219
+  },
+  {
+    "name": "Damilag",
+    "title": "Damilag",
+    "note": "Nearby barangay along the highway.",
+    "lat": 8.3503,
+    "lng": 124.8121
+  },
+  {
+    "name": "Dahilayan",
+    "title": "Dahilayan",
+    "note": "Barangay known for its adventure park.",
+    "lat": 8.2215,
+    "lng": 124.8490
+  },
+  {
+    "name": "Cagayan de Oro City",
+    "title": "Cagayan de Oro",
+    "note": "The nearest big city.",
+    "lat": 8.4542,
+    "lng": 124.6319
+  },
+  {
+    "name": "Malaybalay City",
+    "title": "Malaybalay",
+    "note": "The capital of Bukidnon.",
+    "lat": 8.1553,
+    "lng": 125.1304
+  },
+  {
+    "name": "Valencia City",
+    "title": "Valencia",
+    "note": "City in central Bukidnon.",
+    "lat": 7.9064,
+    "lng": 125.0939
+  }
+]
